@@ -57,8 +57,9 @@ needed) on every push:
 
 - **Latest build:** Actions tab → newest **Test and build** run → *Artifacts*
   → `mouse_spin-windows-x64` (artifacts expire after 90 days).
-- **Tagged release:** pushing a `v*` tag publishes a GitHub Release with the
-  exe attached — a permanent download link.
+- **Release:** each new `__version__` that reaches `main` is published once
+  as a GitHub Release with the exe and `SHA256SUMS.txt` attached — a
+  permanent download link.
 
 The exe takes the same flags (`mouse_spin.exe --watch`). Double-clicking it
 opens the GUI; the console window it briefly shows is closed automatically.
@@ -182,7 +183,7 @@ python -m unittest -v
 ```
 
 CI (`.github/workflows/build.yml`) runs the tests on Linux and Windows, then
-builds `mouse_spin.exe` and publishes it as an artifact / tagged release.
+builds `mouse_spin.exe` and publishes it as an artifact and, for each new version, a release.
 
 ## Other OSes and ideas
 
