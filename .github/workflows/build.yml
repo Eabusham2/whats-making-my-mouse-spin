@@ -65,7 +65,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: mouse_spin-windows-x64
+      # Package managers (winget, Chocolatey, Scoop) check downloads against this.
+      - name: Write SHA256SUMS.txt
+        run: sha256sum mouse_spin.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
-          files: mouse_spin.exe
+          files: |
+            mouse_spin.exe
+            SHA256SUMS.txt
           generate_release_notes: true
